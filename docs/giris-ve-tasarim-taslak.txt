@@ -1,0 +1,13 @@
+GİRİŞ
+
+Aynı tampona bağlı iki iş parçacığı aynı hızda çalışacak şekilde ayarlansa bile hangi işçinin önce çalışacağı belli değildir. Üretici boş yer bulduğunda tampona bir tamsayı ekler. Tüketici ise ancak alınabilecek bir öğe varsa ilerleyebilir. Bu projenin amacı, bu iki işlemi birden çok üretici ve tüketici arasında güvenli biçimde yürütmek ve bir işçinin hangi nedenle ilerleyemediğini gözlemlemektir. Bir tüketicinin sıradaki ürünü beklemesi ile iki işçinin birbirinin elindeki kilidi beklemesi, terminalde ikisi de hareketsizlik gibi görünse bile farklı olaylardır.
+
+Deney düzeni dosyadan okunur. Böylece aynı program, ilk deneyde altı öğelik tampon ve dört işçiyle, ikinci deneyde yirmi öğelik tampon ve yirmi işçiyle başlatılabilir. Her iki durumda da işçi zamanlaması 10 milisaniye ve deney süresi 60 saniyedir. Karşılaştırmada, işçi sayısı ile tampon kapasitesinin birlikte değiştiği dikkate alınacaktır.
+
+TASARIM YAKLAŞIMI
+
+Başlatma işlemini iki aşamaya ayırdık. İlk aşamada yapılandırma dosyasının tamamı okunur ve her işçi için tek bir kayıt hazırlanır. Örneğin üçüncü tüketicinin B tamponundan alıp A tamponuna aktaracağı bilgisi bağlantı satırından, bu işi hangi süreyle yapacağı ise ayrı bir zamanlama satırından gelir. İki satır aynı tüketici kaydında birleştirilir. Bu sayede dosyada zamanlama önce yazılsa da bağlantı bilgisi kaybolmaz. Tanımsız bir tampon veya eksik bir işçi zamanlaması tespit edilirse program iş parçacıklarını oluşturmadan hata verir.
+
+İkinci aşamada program, doğrulanmış kayıtları kullanarak iş parçacıklarını başlatır. Genel çalışma süresi saniye, her işçinin zamanlaması milisaniye olarak tutulur. Böylece bütün deneyi sonlandıran süre ile üretim veya tüketim aralığı birbirinden bağımsız yönetilir. Özellikle yirmi işçinin bulunduğu ikinci deneyde ilk üreticinin diğer işçiler oluşturulurken tamponu doldurmaya başlamasını önlemek istedik. Bu yüzden ana iş parçacığı oluşturma boyunca başlangıç kilidini tutar. Son işçi de oluşturulduğunda kilidi bırakır. İşçilerin bundan sonra hangi sırayla çalışacağını işletim sistemi belirler. Bir iş parçacığının başlatılması başarısız olursa ana program o ana kadar oluşturulan işçilere durdurma isteği gönderir ve bunların sonlanmasını bekler.
+
+Süre dolduğunda ana program önce ortak durdurma işlevini çağırır, ardından başlatılan iş parçacıklarını bekler. Paylaşılan durumun kapatılması bu bekleyişten sonra gerçekleşir. Bu sıranın amacı, halen tampon veya izleme bilgilerine erişen bir işçi varken ilgili belleğin serbest bırakılmasını önlemektir.

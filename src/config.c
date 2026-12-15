@@ -116,7 +116,10 @@ int config_read(const char *path, Config *cfg) {
         if (memchr(line, 0, (size_t)len)) { error = "Metinde sıfır baytı"; break; }
         char *comment = strstr(line, "//");
         if (comment) *comment = 0;
-        error = parse(cfg, (Cursor){line}, row);
+        /* Bazı Windows düzenleyicileri UTF-8 dosyasının başına BOM ekler. */
+        char *start = line;
+        if (row == 1 && strncmp(line, "\xEF\xBB\xBF", 3) == 0) start += 3;
+        error = parse(cfg, (Cursor){start}, row);
         if (error) break;
     }
     if (!error && !feof(f)) error = "Dosya okunamadı";
