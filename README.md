@@ -2,6 +2,8 @@
 
 Sakarya Üniversitesi Bilgisayar Mühendisliği, 2026–2027 Güz dönemi.
 
+[GitHub proje deposu](https://github.com/bekilefecan/IsletimSistemleriProjeOdevi)
+
 ## Derleme
 
 Linux ortamında C11 destekli derleyici, POSIX iş parçacıkları ve make gerekir. Proje kökünde çalıştırın.
